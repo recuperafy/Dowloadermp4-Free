@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Downloader - MP3 & MP4</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <h1 class="logo">
+                <i class="fa-solid fa-cloud-arrow-down"></i> AntiGravity
+            </h1>
+            <p class="subtitle">Faça download de vídeos e músicas de qualquer lugar no formato que preferir</p>
+        </header>
+
+        <section class="card glass">
+            <div class="input-group">
+                <i class="fa-solid fa-link input-icon"></i>
+                <input type="url" id="url-input" placeholder="Cole aqui a URL (YouTube, Instagram, TikTok...)" required>
+                <button id="search-btn" class="btn primary">
+                    <i class="fa-solid fa-magnifying-glass"></i> Buscar
+                </button>
+            </div>
+            <div id="loading" class="loading-spinner hidden">
+                <div class="spinner"></div>
+                <p>Processando URL...</p>
+            </div>
+        </section>
+
+        <!-- Preview Section -->
+        <section id="result-section" class="card glass result hidden">
+            <div class="media-preview">
+                <img id="media-thumbnail" src="" alt="Thumbnail">
+                <div class="media-info">
+                    <h2 id="media-title">Title</h2>
+                    <p id="media-duration"><i class="fa-regular fa-clock"></i> <span></span></p>
+                </div>
+            </div>
+
+            <div class="options">
+                <h3>Escolha o Formato</h3>
+                <div class="format-selection">
+                    <label class="radio-card">
+                        <input type="radio" name="format" value="mp4" checked>
+                        <div class="card-content">
+                            <i class="fa-solid fa-video"></i>
+                            <span>Vídeo (MP4)</span>
+                        </div>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="format" value="mp3">
+                        <div class="card-content">
+                            <i class="fa-solid fa-music"></i>
+                            <span>Áudio (MP3)</span>
+                        </div>
+                    </label>
+                </div>
+                <button id="download-btn" class="btn accent">
+                    <i class="fa-solid fa-download"></i> Baixar Agora
+                </button>
+            </div>
+        </section>
+
+        <!-- Error Alert -->
+        <div id="error-alert" class="alert hidden">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="error-message">Houve um erro.</span>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Antigravity. By Google Deepmind Team.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
